@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>LINE//JUMP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23101318%22/><rect x=%208%22 y=%208%22 width=%2216%22 height=%2216%22 fill=%22%2355e5dc%22/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">■</span> LINE<span>//</span>JUMP</div>
+      <div class="top-stats">
+        <div><small>SCORE</small><strong id="score">000000</strong></div>
+        <div><small>LINES</small><strong id="lines">00</strong></div>
+      </div>
+      <button id="pauseBtn" class="icon-button" aria-label="Pause">Ⅱ</button>
+    </header>
+
+    <section class="canvas-wrap">
+      <canvas id="game" width="1200" height="700" aria-label="LINE JUMP game"></canvas>
+      <div id="startOverlay" class="overlay visible">
+        <div class="overlay-card">
+          <p class="eyebrow">BLOCK/ESCAPE // 01</p>
+          <h1>CLEAR LINES.<br><em>BUILD HEIGHT.</em></h1>
+          <p>Every cleared row becomes a platform. Climb the skyline and collect the signal.</p>
+          <button id="startBtn" class="primary-button">START RUN <span>→</span></button>
+        </div>
+      </div>
+      <div id="pauseOverlay" class="overlay">
+        <div class="overlay-card compact">
+          <p class="eyebrow">SYSTEM</p>
+          <h1>PAUSED</h1>
+          <button id="resumeBtn" class="primary-button">RESUME <span>→</span></button>
+        </div>
+      </div>
+      <div id="gameOverOverlay" class="overlay">
+        <div class="overlay-card">
+          <p class="eyebrow">RUN ENDED</p>
+          <h1 id="endTitle">STACK LIMIT</h1>
+          <p id="endText">The skyline got away.</p>
+          <button id="restartBtn" class="primary-button">TRY AGAIN <span>↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="controls" aria-label="Game controls">
+      <div class="control-group tetris-controls">
+        <button data-action="left" aria-label="Move left">←</button>
+        <button data-action="rotate" aria-label="Rotate">↻</button>
+        <button data-action="right" aria-label="Move right">→</button>
+        <button data-action="down" aria-label="Soft drop">↓</button>
+        <button data-action="drop" aria-label="Hard drop">DROP</button>
+      </div>
+      <div class="control-group player-controls">
+        <button data-action="pleft" aria-label="Player left">←</button>
+        <button data-action="jump" aria-label="Jump">JUMP</button>
+        <button data-action="pright" aria-label="Player right">→</button>
+      </div>
+    </nav>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
